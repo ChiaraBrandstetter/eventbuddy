@@ -1,0 +1,17 @@
+//Anton-Schrift
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+//Inter-Tight-Schrift
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
+
+//Schriftarten definieren
+$font-primary: 'Inter Tight', sans-serif;
+$font-display: 'Anton', sans-serif;
+
+//Farben definieren
+$primary1: #0a5311;
+$primary2: rgba(128, 128, 128, 0.1);
+$secondary: #ffffff;
+$tertiary: #000000;
+$text-muted: #666666;
+$border-color: rgba(0, 0, 0, 0.1);

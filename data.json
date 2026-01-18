@@ -1,0 +1,73 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Klettertraining",
+      "maxParticipants": 12,
+      "date": "2026-01-18T18:30:00",
+      "location": "Kletterhalle Nord",
+      "status": "planned",
+      "description": "Vorstiegstraining und Sicherungstechnik.",
+      "tags": ["sport", "freizeit"]
+    },
+    {
+      "id": 2,
+      "title": "Strategy Meeting Q1",
+      "maxParticipants": 5,
+      "date": "2026-02-01T09:00:00",
+      "location": "Konferenzraum B",
+      "status": "planned",
+      "description": "Planung der Meilensteine für das erste Quartal 2026.",
+      "tags": ["arbeit"]
+    },
+    {
+      "id": 3,
+      "title": "WG-Party",
+      "maxParticipants": 15,
+      "date": "2026-01-24T20:00:00",
+      "location": "Hauptstraße 12",
+      "status": "planned",
+      "description": "Einweihungsfeier mit Pizza und Getränken.",
+      "tags": ["freizeit", "privat"]
+    },
+    {
+      "id": 4,
+      "title": "Prüfung Mathematik 1",
+      "maxParticipants": 25,
+      "date": "2025-12-10T08:00:00",
+      "location": "Audimax",
+      "status": "past",
+      "description": "Abschlussklausur des Wintersemesters.",
+      "tags": ["studium"]
+    }
+  ],
+  "participants": [
+    { "id": 101, "eventId": 1, "name": "Anna Müller", "email": "anna@müller.com", "status": "accepted" },
+    { "id": 102, "eventId": 1, "name": "Moritz Berger", "email": "mb@berger.com", "status": "declined" },
+    { "id": 102, "eventId": 2, "name": "Moritz Berger", "email": "mb@berger.com", "status": "accepted" },
+    { "id": 103, "eventId": 2, "name": "Lukas Schmidt", "email": "lukas@sport.de", "status": "accepted" },
+    { "id": 104, "eventId": 2, "name": "Sarah Meyer", "email": "sarahm@web.de", "status": "maybe" },
+    { "id": 105, "eventId": 2, "name": "Thomas Wagner", "email": "t.wagner@firma.com", "status": "accepted" },
+    { "id": 105, "eventId": 3, "name": "Thomas Wagner", "email": "t.wagner@firma.com", "status": "accepted" },
+    { "id": 106, "eventId": 3, "name": "Julia Klein", "email": "j.klein@firma.com", "status": "declined" },
+    { "id": 107, "eventId": 4, "name": "Kevin Schulz", "email": "kevin@mail.com", "status": "maybe" },
+    { "id": 109, "eventId": 4, "name": "Marc Weber", "email": "m.weber@gmx.net", "status": "declined" },
+    { "id": 110, "eventId": 1, "name": "Anna Berger", "email": "anna@berger.com", "status": "maybe" },
+    { "id": 111, "eventId": 1, "name": "Herbert Müller", "email": "herbert@example.com", "status": "maybe" },
+    { "id": 111, "eventId": 2, "name": "Herbert Müller", "email": "herbert@example.com", "status": "accepted" },
+    { "id": 112, "eventId": 2, "name": "Andreas Gans", "email": "andreas.g@.com", "status": "accepted" },
+    { "id": 113, "eventId": 2, "name": "Max Mayer", "email": "max.m@.at", "status": "accepted" },
+    { "id": 114, "eventId": 3, "name": "Moni Gruber", "email": "monigruber@firma.net", "status": "declined" },
+    { "id": 115, "eventId": 3, "name": "Lisa Bauer", "email": "lb@bauer.de", "status": "accepted" },
+    { "id": 116, "eventId": 4, "name": "Lena Kastner", "email": "lkastner@gmx.com", "status": "maybe" },
+    { "id": 117, "eventId": 4, "name": "Hannes Reiter", "email": "hannes@reiter.com", "status": "declined" }
+
+  ],
+  "globalTags": [
+    { "name": "studium", "color": "#542687" },
+    { "name": "freizeit", "color": "#176a3a" },
+    { "name": "sport", "color": "#801565" },
+    { "name": "arbeit", "color": "#0a4d53" },
+    { "name": "privat", "color": "#615f5f" }
+  ]
+}
