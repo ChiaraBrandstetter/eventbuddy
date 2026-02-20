@@ -95,3 +95,38 @@ html, body {
     padding: 1.5rem;
   }
 }
+
+.event-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-detail__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+
+  @media (max-width: 800px) {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.event-detail__header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-detail__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.event-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

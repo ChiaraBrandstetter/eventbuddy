@@ -23,7 +23,7 @@
   }
 }
 
-.eventlist {
+.event-list__items {
   padding: 0 1.5rem 2rem 1.5rem;
   list-style: none;
   overflow-y: auto;
@@ -37,53 +37,94 @@
     padding: 0 1rem 1.5rem 1rem;
     -webkit-overflow-scrolling: touch;
 
-    &::-webkit-scrollbar { display: none; }
-  }
-
-  &__item {
-    background: $secondary;
-    padding: 1.25rem;
-    border-radius: 16px;
-    margin-bottom: 1rem;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-
-    &:hover { transform: translateY(-2px); }
-
-    @media (max-width: 800px) {
-      margin-bottom: 0;
-      min-width: 260px;
-      flex-shrink: 0;
+    &::-webkit-scrollbar {
+      display: none;
     }
-
-    &--active {
-      border-color: $primary1;
-      background: #f0f7f1;
-      .eventlist__title { color: $primary1; }
-    }
-  }
-
-  &__title {
-    display: block;
-    font-family: $font-display;
-    font-size: 1.1rem;
-    text-transform: uppercase;
-  }
-
-  &__date {
-    font-size: 0.85rem;
-    color: $text-muted;
-    font-weight: 700;
   }
 }
 
-.tag-inventory {
+.event-card {
+  background: $secondary;
+  padding: 1.25rem;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 800px) {
+    margin-bottom: 0;
+    min-width: 260px;
+    flex-shrink: 0;
+  }
+}
+
+.event-card.is-active {
+  border-color: $primary1;
+  background: #f0f7f1;
+
+  .event-card__title {
+    color: $primary1;
+  }
+}
+
+.event-card__title {
+  display: block;
+  font-family: $font-display;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.event-card__meta {
+  font-size: 0.85rem;
+  color: $text-muted;
+  font-weight: 700;
+}
+
+.tag-sidebar {
+  padding: 2rem 1.5rem;
+}
+
+.tag-form {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-bottom: 2rem;
+
+  input[type="text"],
+  input[type="color"],
+  button {
+    width: 100%;
+  }
+
+  input[type="color"] {
+    height: 44px;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid $border-color;
+    background: #fff;
+  }
+
+  button {
+    align-self: stretch;
+  }
+}
+
+.tag-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .tag-badge {

@@ -88,6 +88,19 @@ p {
   margin-bottom: 1rem;
 }
 
+.btn-icon-ghost {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.4rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.btn-icon-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
 html, body {
   height: 100vh;
   margin: 0;
@@ -185,6 +198,42 @@ html, body {
   }
 }
 
+.event-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-detail__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 800px) {
+  .event-detail__header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.event-detail__header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.event-detail__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.event-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .sidebar__static-top {
   padding: 2rem 1.5rem 1rem 1.5rem;
 }
@@ -208,14 +257,14 @@ html, body {
   letter-spacing: 0.05em;
 }
 
-.eventlist {
+.event-list__items {
   padding: 0 1.5rem 2rem 1.5rem;
   list-style: none;
   overflow-y: auto;
   flex-grow: 1;
 }
 @media (max-width: 800px) {
-  .eventlist {
+  .event-list__items {
     display: flex;
     overflow-x: auto;
     overflow-y: hidden;
@@ -223,11 +272,12 @@ html, body {
     padding: 0 1rem 1.5rem 1rem;
     -webkit-overflow-scrolling: touch;
   }
-  .eventlist::-webkit-scrollbar {
+  .event-list__items::-webkit-scrollbar {
     display: none;
   }
 }
-.eventlist__item {
+
+.event-card {
   background: #ffffff;
   padding: 1.25rem;
   border-radius: 16px;
@@ -237,40 +287,74 @@ html, body {
   transition: all 0.2s ease;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
 }
-.eventlist__item:hover {
+.event-card:hover {
   transform: translateY(-2px);
 }
 @media (max-width: 800px) {
-  .eventlist__item {
+  .event-card {
     margin-bottom: 0;
     min-width: 260px;
     flex-shrink: 0;
   }
 }
-.eventlist__item--active {
+
+.event-card.is-active {
   border-color: #0a5311;
   background: #f0f7f1;
 }
-.eventlist__item--active .eventlist__title {
+.event-card.is-active .event-card__title {
   color: #0a5311;
 }
-.eventlist__title {
+
+.event-card__title {
   display: block;
   font-family: "Anton", sans-serif;
   font-size: 1.1rem;
   text-transform: uppercase;
 }
-.eventlist__date {
+
+.event-card__meta {
   font-size: 0.85rem;
   color: #666666;
   font-weight: 700;
 }
 
-.tag-inventory {
+.tag-sidebar {
+  padding: 2rem 1.5rem;
+}
+
+.tag-form {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-bottom: 2rem;
+}
+.tag-form input[type=text],
+.tag-form input[type=color],
+.tag-form button {
+  width: 100%;
+}
+.tag-form input[type=color] {
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+.tag-form button {
+  align-self: stretch;
+}
+
+.tag-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .tag-badge {
@@ -304,6 +388,11 @@ html, body {
 .btn-primary:active {
   transform: translateY(0);
 }
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
 @media (max-width: 800px) {
   .btn-primary {
     padding: 10px 22px;
@@ -331,6 +420,67 @@ html, body {
   }
 }
 
+.btn-danger {
+  background: #b00020;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-danger:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.btn-danger:active {
+  transform: translateY(0);
+}
+.btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+@media (max-width: 800px) {
+  .btn-danger {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: #b00020;
+  border: 2px solid #b00020;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-danger-outline:hover {
+  background: #b00020;
+  color: white;
+  transform: translateY(-1px);
+}
+.btn-danger-outline:active {
+  transform: translateY(0);
+}
+.btn-danger-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+@media (max-width: 800px) {
+  .btn-danger-outline {
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+}
+
 .btn-icon-ghost {
   background: transparent;
   border: none;
@@ -352,6 +502,13 @@ html, body {
     font-size: 1.3rem;
     padding: 6px;
   }
+}
+
+.participant-danger-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
 }
 
 .status-chip {
@@ -387,6 +544,15 @@ html, body {
   }
 }
 
+.declined-badge {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
 .main-content__wrapper {
   padding: 3rem 4rem;
   max-width: 1100px;
@@ -403,7 +569,15 @@ html, body {
   }
 }
 
+.event-detail__header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
 .event-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-bottom: 2.5rem;
 }
 .event-detail__header h2 {
@@ -562,13 +736,23 @@ html, body {
 .modal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+  gap: 1.5rem 2rem;
 }
 @media (max-width: 800px) {
   .modal-grid {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tag-badge {
+  color: #ffffff !important;
 }
 
 .form-group {
@@ -660,6 +844,7 @@ html, body {
 .participant-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background: #ffffff;
   padding: 12px 16px;
   border-radius: 16px;
@@ -697,6 +882,12 @@ html, body {
   }
 }
 
+.participant-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .participant-avatar {
   width: 42px;
   height: 42px;
@@ -715,6 +906,14 @@ html, body {
     height: 36px;
     font-size: 0.9rem;
   }
+}
+
+.capacity-info {
+  margin-left: 0.75rem;
+  font-family: "Anton", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: #666666;
 }
 
 /*# sourceMappingURL=main.css.map */

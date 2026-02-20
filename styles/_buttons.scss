@@ -11,8 +11,20 @@
   cursor: pointer;
   transition: transform 0.2s, opacity 0.2s;
 
-  &:hover { opacity: 0.9; transform: translateY(-1px); }
-  &:active { transform: translateY(0); }
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
 
   @media (max-width: 800px) {
     padding: 10px 22px;
@@ -30,10 +42,77 @@
   cursor: pointer;
   transition: background 0.2s;
 
-  &:hover { background: #f5f5f5; }
+  &:hover {
+    background: #f5f5f5;
+  }
 
   @media (max-width: 800px) {
     padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-danger {
+  background: #b00020;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-family: $font-primary;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+
+  @media (max-width: 800px) {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: #b00020;
+  border: 2px solid #b00020;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-family: $font-primary;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+
+  &:hover {
+    background: #b00020;
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+
+  @media (max-width: 800px) {
+    padding: 9px 16px;
     font-size: 0.9rem;
   }
 }
@@ -51,12 +130,21 @@
   border-radius: 50%;
   transition: background 0.2s;
 
-  &:hover { background: rgba(0,0,0,0.05); }
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
 
   @media (max-width: 800px) {
     font-size: 1.3rem;
     padding: 6px;
   }
+}
+
+.participant-danger-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
 }
 
 .status-chip {
@@ -73,14 +161,17 @@
     background: #f1f3f4;
     color: #5f6368;
   }
+
   &--accepted {
     background: #e6f4ea;
     color: #1e8e3e;
   }
+
   &--declined {
     background: #fce8e6;
     color: #d93025;
   }
+
   &--maybe {
     background: #e5f0ff;
     color: #426bb6;
@@ -90,4 +181,13 @@
     padding: 3px 10px;
     font-size: 0.7rem;
   }
+}
+
+.declined-badge {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
 }

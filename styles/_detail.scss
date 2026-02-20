@@ -15,7 +15,16 @@
 }
 
 .event-detail {
+  &__header-main{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
   &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
     margin-bottom: 2.5rem;
 
     h2 {
@@ -178,12 +187,22 @@
 .modal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+  gap: 1.5rem 2rem;
 
   @media (max-width: 800px) {
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tag-badge{
+  color: $secondary !important;
 }
 
 .form-group {

@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EventBuddy</title>
-  <link rel="stylesheet" href="styles/main.css"/>
+  <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body class="app">
 
+<body class="app">
 <div class="layout">
 
   <aside class="sidebar">
@@ -16,10 +16,18 @@
         <h1 class="sidebar__title">EventBuddy</h1>
         <button class="btn-icon-ghost btn-icon-ghost--add" id="btnCreateEvent" title="Event erstellen">➕</button>
       </header>
+
       <div class="sidebar__controls">
         <div class="sidebar__search">
-          <input type="search" id="searchInput" placeholder="Events suchen..." class="sidebar__search-input"/>
+          <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Events suchen..."
+                  class="sidebar__search-input"
+                  autocomplete="off"
+          />
         </div>
+
         <div class="sidebar__filter-group">
           <span class="sidebar__filter-label">Filtern nach</span>
           <select id="eventFilter">
@@ -28,144 +36,29 @@
               <option value="planned">Geplant</option>
               <option value="past">Vergangen</option>
             </optgroup>
-            <optgroup label="Tags" id="filterTagGroup">
-            </optgroup>
+            <optgroup label="Tags" id="filterTagGroup"></optgroup>
+            <optgroup label="Teilnehmer:innen" id="filterParticipantGroup"></optgroup>
           </select>
         </div>
       </div>
     </div>
-    <ul class="eventlist" id="eventList">
-    </ul>
+
+    <event-list></event-list>
   </aside>
 
   <main class="main-content">
     <div class="main-content__wrapper">
-      <article class="event-detail">
-        <header class="event-detail__header">
-          <div class="event-detail__header-main">
-            <h2 id="activeEventTitle">Wähle ein Event</h2>
-            <div id="eventDetailTags" class="event-detail__tags"></div>
-          </div>
-          <div class="event-detail__actions">
-            <button class="btn-icon-ghost" id="btnEditEvent" title="Bearbeiten">✏️</button>
-            <button class="btn-icon-ghost" id="btnDeleteEvent" title="Löschen">🗑️</button>
-          </div>
-        </header>
-
-        <div class="event-detail__info-grid">
-          <div class="info-group">
-            <label>Ort</label>
-            <p id="eventLocation">-</p>
-          </div>
-          <div class="info-group">
-            <label>Status</label>
-            <p id="eventStatus">-</p>
-          </div>
-          <div class="info-group">
-            <label>Kapazität</label>
-            <p id="eventCapacity">-</p>
-          </div>
-          <div class="info-group info-group--full">
-            <label>Beschreibung</label>
-            <p id="eventDescription">Bitte wählen Sie ein Event aus der Liste aus.</p>
-          </div>
-        </div>
-
-        <section class="participants-section">
-          <header class="participants-header">
-            <h3>Teilnehmer</h3>
-            <button class="btn-primary" id="btnAddParticipant">Einladen</button>
-          </header>
-          <ul class="participant-list" id="participantList">
-          </ul>
-        </section>
-      </article>
+      <event-detail></event-detail>
     </div>
   </main>
 
   <aside class="tag-sidebar">
-    <h3>Tags verwalten</h3>
-    <div id="tagInventory" class="tag-inventory">
-    </div>
-
-    <div class="tag-adder">
-      <div class="form-group">
-        <label>Neuer Tag Name</label>
-        <input type="text" id="newTagInput" placeholder="z.B. Sport">
-      </div>
-      <div class="form-group">
-        <label>Farbe wählen</label>
-        <input type="color" id="tagColorInput" value="#e0e0e0">
-      </div>
-      <button class="btn-primary" id="btnAddNewTag">Tag erstellen</button>
-    </div>
+    <tag-sidebar></tag-sidebar>
   </aside>
-
 </div>
 
-<div class="modal-overlay" id="eventModal">
-  <div class="modal-content">
-    <h2>Event bearbeiten</h2>
-
-    <div class="modal-body">
-      <form id="createEventForm">
-        <div class="modal-grid">
-          <div class="form-group">
-            <label for="eventTitleInput">Titel</label>
-            <input type="text" id="eventTitleInput" required>
-          </div>
-          <div class="form-group">
-            <label for="eventDateInput">Datum</label>
-            <input type="datetime-local" id="eventDateInput">
-          </div>
-          <div class="form-group">
-            <label for="eventLocationInput">Ort</label>
-            <input type="text" id="eventLocationInput">
-          </div>
-          <div class="form-group">
-            <label for="eventMaxParticipantsInput">Max. Teilnehmer</label>
-            <input type="number" id="eventMaxParticipantsInput">
-          </div>
-          <div class="form-group info-group--full">
-            <label>Tags auswählen</label>
-            <div id="modalTagSelection" class="tag-selection-grid"></div>
-          </div>
-          <div class="form-group info-group--full">
-            <label for="eventDescriptionInput">Beschreibung</label>
-            <textarea id="eventDescriptionInput" rows="4"></textarea>
-          </div>
-        </div>
-      </form>
-    </div>
-
-    <footer class="modal-footer">
-      <button type="button" class="btn-secondary" id="btnCancel">Abbrechen</button>
-      <button type="submit" form="createEventForm" class="btn-primary" id="btnSaveEvent">Speichern</button>
-    </footer>
-  </div>
-</div>
-
-<div class="modal-overlay" id="participantModal">
-  <div class="modal-content">
-    <h2>Teilnehmer einladen</h2>
-    <div class="modal-body">
-      <form id="inviteParticipantForm">
-        <div class="form-group">
-          <label for="partNameInput">Name</label>
-          <input type="text" id="partNameInput" required>
-        </div>
-        <div class="form-group">
-          <label for="partEmailInput">E-Mail</label>
-          <input type="email" id="partEmailInput" required>
-        </div>
-      </form>
-    </div>
-    <footer class="modal-footer">
-      <button type="button" class="btn-secondary" id="btnCancelPart">Abbrechen</button>
-      <button type="submit" form="inviteParticipantForm" class="btn-primary">Einladen</button>
-    </footer>
-  </div>
-</div>
+<event-modal></event-modal>
+<participant-modal></participant-modal>
 
 <script type="module" src="js/script.js"></script>
 </body>

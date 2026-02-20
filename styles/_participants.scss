@@ -36,6 +36,7 @@
 .participant-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background: $secondary;
   padding: 12px 16px;
   border-radius: 16px;
@@ -73,6 +74,12 @@
   }
 }
 
+.participant-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .participant-avatar {
   width: 42px;
   height: 42px;
@@ -90,4 +97,12 @@
     height: 36px;
     font-size: 0.9rem;
   }
+}
+
+.capacity-info {
+  margin-left: 0.75rem;
+  font-family: $font-display;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: $text-muted;
 }

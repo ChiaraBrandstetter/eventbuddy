@@ -47,7 +47,7 @@
     { "id": 102, "eventId": 2, "name": "Moritz Berger", "email": "mb@berger.com", "status": "accepted" },
     { "id": 103, "eventId": 2, "name": "Lukas Schmidt", "email": "lukas@sport.de", "status": "accepted" },
     { "id": 104, "eventId": 2, "name": "Sarah Meyer", "email": "sarahm@web.de", "status": "maybe" },
-    { "id": 105, "eventId": 2, "name": "Thomas Wagner", "email": "t.wagner@firma.com", "status": "accepted" },
+    { "id": 105, "eventId": 2, "name": "Thomas Wagner", "email": "t.wagner@firma.com", "status": "declined" },
     { "id": 105, "eventId": 3, "name": "Thomas Wagner", "email": "t.wagner@firma.com", "status": "accepted" },
     { "id": 106, "eventId": 3, "name": "Julia Klein", "email": "j.klein@firma.com", "status": "declined" },
     { "id": 107, "eventId": 4, "name": "Kevin Schulz", "email": "kevin@mail.com", "status": "maybe" },
@@ -56,11 +56,14 @@
     { "id": 111, "eventId": 1, "name": "Herbert Müller", "email": "herbert@example.com", "status": "maybe" },
     { "id": 111, "eventId": 2, "name": "Herbert Müller", "email": "herbert@example.com", "status": "accepted" },
     { "id": 112, "eventId": 2, "name": "Andreas Gans", "email": "andreas.g@.com", "status": "accepted" },
-    { "id": 113, "eventId": 2, "name": "Max Mayer", "email": "max.m@.at", "status": "accepted" },
     { "id": 114, "eventId": 3, "name": "Moni Gruber", "email": "monigruber@firma.net", "status": "declined" },
     { "id": 115, "eventId": 3, "name": "Lisa Bauer", "email": "lb@bauer.de", "status": "accepted" },
     { "id": 116, "eventId": 4, "name": "Lena Kastner", "email": "lkastner@gmx.com", "status": "maybe" },
-    { "id": 117, "eventId": 4, "name": "Hannes Reiter", "email": "hannes@reiter.com", "status": "declined" }
+    { "id": 117, "eventId": 4, "name": "Hannes Reiter", "email": "hannes@reiter.com", "status": "declined" },
+    { "id": 118, "eventId": 1, "name": "Benedikt Piock", "email": "benni@innerbachler.com", "status": "accepted" },
+    { "id": 118, "eventId": 4, "name": "Benedikt Piock", "email": "benni@innerbachler.com", "status": "maybe" }
+
+
 
   ],
   "globalTags": [
